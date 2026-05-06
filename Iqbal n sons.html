@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Careers — Iqbal & Sons Telecom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0a1628;
+      --deep: #0d1f3c;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --white: #f5f0e8;
+      --muted: #8a9bb5;
+      --card-bg: #111e35;
+      --border: rgba(201,168,76,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+    .logo span { color: var(--white); font-weight: 400; }
+    nav a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.5px;
+      transition: color .25s;
+      margin-left: 36px;
+    }
+    nav a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--navy) !important;
+      padding: 9px 22px; border-radius: 4px;
+      font-weight: 600 !important;
+      transition: background .25s, transform .2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(13,50,80,0.5) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.035;
+      background-image:
+        linear-gradient(var(--gold) 1px, transparent 1px),
+        linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; max-width: 680px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 500; color: var(--gold);
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.5rem; }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      line-height: 1.1;
+      font-weight: 900;
+      color: var(--white);
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-sub {
+      margin-top: 22px;
+      font-size: 1.08rem; line-height: 1.75;
+      color: var(--muted); font-weight: 300;
+      max-width: 520px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      margin-top: 44px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--navy);
+      padding: 15px 36px; border-radius: 5px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; letter-spacing: 0.3px;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 4px 24px rgba(201,168,76,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(201,168,76,0.35);
+    }
+    .btn-ghost {
+      border: 1px solid var(--border); color: var(--white);
+      padding: 15px 36px; border-radius: 5px;
+      font-weight: 500; font-size: 0.95rem;
+      text-decoration: none;
+      transition: border-color .25s, background .25s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.06);
+    }
+    .hero-stats {
+      display: flex; gap: 48px; flex-wrap: wrap;
+      margin-top: 60px;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.78rem; color: var(--muted);
+      letter-spacing: 0.8px; text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ── SECTION TITLES ── */
+    section { padding: 100px 60px; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold);
+      font-weight: 600; margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700; line-height: 1.2;
+      color: var(--white);
+      max-width: 560px;
+    }
+    .section-title em { font-style: normal; color: var(--gold); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--deep); }
+    .about-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--muted); line-height: 1.85;
+      font-size: 1rem; margin-top: 22px;
+      font-weight: 300;
+    }
+    .about-text p + p { margin-top: 16px; }
+    .about-cards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .about-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 28px 24px;
+      transition: border-color .3s, transform .3s;
+    }
+    .about-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+    .about-card .icon {
+      font-size: 1.8rem; margin-bottom: 14px;
+    }
+    .about-card h4 {
+      font-size: 0.92rem; font-weight: 600;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .about-card p {
+      font-size: 0.82rem; color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── WHY JOIN ── */
+    #why { background: var(--navy); }
+    .why-inner { max-width: 1100px; margin: 0 auto; }
+    .why-header { margin-bottom: 56px; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .why-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 36px 28px;
+      position: relative; overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .why-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .why-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+    .why-card:hover::after { transform: scaleX(1); }
+    .why-icon { font-size: 2.2rem; margin-bottom: 20px; }
+    .why-card h3 {
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--white); margin-bottom: 10px;
+    }
+    .why-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── POSITIONS ── */
+    #positions { background: var(--deep); }
+    .pos-inner { max-width: 1100px; margin: 0 auto; }
+    .pos-header { margin-bottom: 48px; }
+    .position-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+      transition: border-color .3s, transform .25s;
+      cursor: default;
+    }
+    .position-item:hover {
+      border-color: var(--gold);
+      transform: translateX(6px);
+    }
+    .pos-left { }
+    .pos-role { font-size: 1.02rem; font-weight: 600; color: var(--white); }
+    .pos-meta {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .pos-tag {
+      font-size: 0.75rem; padding: 3px 12px;
+      border-radius: 100px; font-weight: 500;
+      background: rgba(201,168,76,0.1);
+      color: var(--gold); border: 1px solid var(--border);
+    }
+    .pos-apply {
+      background: transparent; border: 1px solid var(--gold);
+      color: var(--gold); padding: 10px 24px; border-radius: 5px;
+      font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; white-space: nowrap;
+      transition: background .25s, color .25s;
+    }
+    .pos-apply:hover {
+      background: var(--gold); color: var(--navy);
+    }
+
+    /* ── APPLY CTA ── */
+    #apply {
+      background: var(--navy);
+      text-align: center;
+      padding: 120px 60px;
+    }
+    .apply-inner {
+      max-width: 680px; margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 72px 56px;
+      position: relative; overflow: hidden;
+    }
+    .apply-inner::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .apply-inner .section-title { max-width: 100%; margin: 12px auto 0; }
+    .apply-sub {
+      color: var(--muted); font-size: 0.98rem;
+      line-height: 1.75; margin-top: 18px; font-weight: 300;
+    }
+    .apply-email {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.9rem; color: var(--gold);
+      font-weight: 500;
+    }
+    .apply-inner .btn-primary {
+      display: inline-block; margin-top: 40px;
+      font-size: 1rem; padding: 17px 44px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060f1e;
+      border-top: 1px solid var(--border);
+      padding: 40px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    footer .logo { font-size: 1.1rem; }
+    footer p { font-size: 0.8rem; color: var(--muted); }
+    .footer-flags { display: flex; gap: 8px; font-size: 1.1rem; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-top: 20px; margin-bottom: 0;
+      border-radius: 2px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      nav .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .hero { padding: 110px 24px 72px; }
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 32px 24px; }
+    }
+    @media (max-width: 600px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .apply-inner { padding: 48px 28px; }
+      .hero-stats { gap: 28px; }
+      .position-item { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Iqbal <span>&</span> Sons</div>
+  <div class="nav-links" style="display:flex;">
+    <a href="#about">About Us</a>
+    <a href="#why">Why Join</a>
+    <a href="#positions">Open Roles</a>
+    <a href="mailto:juttu043@gmail.com?subject=Job Application – Iqbal & Sons" class="nav-cta">Apply Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Now Hiring · Lahore, Pakistan</div>
+    <h1>Build Your Career<br>in <em>Telecom Sales</em></h1>
+    <p class="hero-sub">
+      Iqbal & Sons is a fast-growing call center delivering premium telecommunications services across Canada and the USA. We're looking for driven, confident communicators to grow with us.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:juttu043@gmail.com?subject=Job Application – Iqbal & Sons Telecom&body=Dear Hiring Team,%0D%0A%0D%0APlease find my CV attached for your consideration.%0D%0A%0D%0ABest regards," class="btn-primary">Apply Now — Send CV</a>
+      <a href="#about" class="btn-ghost">Learn About Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">2018</div>
+        <div class="stat-label">Established</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">🇨🇦🇺🇸</div>
+        <div class="stat-label">Markets Served</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Years Strong</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Pakistan's Bridge to <em>North American</em> Telecom</h2>
+      <div class="divider"></div>
+      <p>
+        Founded in 2018, Iqbal & Sons is a Lahore-based call center specializing in telecommunications services for customers across Canada and the United States. We've spent over seven years building a reputation for quality, reliability, and results.
+      </p>
+      <p>
+        Our team of dedicated professionals works around the clock to deliver exceptional customer experiences, drive sales, and support some of North America's leading telecom providers. If you have excellent communication skills and the hunger to succeed, we want you.
+      </p>
+    </div>
+    <div class="about-cards">
+      <div class="about-card">
+        <div class="icon">📞</div>
+        <h4>Telecom Specialists</h4>
+        <p>Focused exclusively on telecommunications — we know the industry inside out.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🌎</div>
+        <h4>North American Markets</h4>
+        <p>Serving customers across Canada and the USA with professional care.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🏢</div>
+        <h4>Since 2018</div>
+        <p>Over 7 years of proven growth, stability, and industry expertise.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🚀</div>
+        <h4>Fast Growth</h4>
+        <p>Expanding team with real career advancement opportunities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY JOIN -->
+<section id="why">
+  <div class="why-inner">
+    <div class="why-header">
+      <div class="section-label">Why Join Us</div>
+      <h2 class="section-title">More Than a Job — A <em>Career</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h3>Competitive Salary + Commission</h3>
+        <p>Attractive base pay with performance-based bonuses and commission structures that reward your effort directly.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📈</div>
+        <h3>Real Career Growth</h3>
+        <p>We promote from within. Team leads, supervisors, and managers are built from our own floor talent.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎓</div>
+        <h3>Full Training Provided</h3>
+        <p>No prior telecom experience needed. We provide comprehensive product and sales training to set you up for success.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h3>Supportive Team Culture</h3>
+        <p>A friendly, energetic workplace where every team member is valued and heard.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⏰</div>
+        <h3>Flexible Shifts</h3>
+        <p>Multiple shift timings available to accommodate different schedules and lifestyles.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌐</div>
+        <h3>International Exposure</h3>
+        <p>Work with North American clients and develop globally relevant communication and sales skills.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN POSITIONS -->
+<section id="positions">
+  <div class="pos-inner">
+    <div class="pos-header">
+      <div class="section-label">Open Roles</div>
+      <h2 class="section-title">Current <em>Openings</em></h2>
+    </div>
+
+    <div class="position-item">
+      <div class="pos-left">
+        <div class="pos-role">Sales Representative — Outbound</div>
+        <div class="pos-meta">
+          <span class="pos-tag">Full-Time</span>
+          <span class="pos-tag">Lahore, Pakistan</span>
+          <span class="pos-tag">US/Canada Market</span>
+        </div>
+      </div>
+      <a href="mailto:juttu043@gmail.com?subject=Application: Sales Representative – Outbound&body=Dear Hiring Team,%0D%0A%0D%0AI am applying for the Sales Representative (Outbound) position. Please find my CV attached.%0D%0A%0D%0ABest regards," class="pos-apply">Apply →</a>
+    </div>
+
+    <div class="position-item">
+      <div class="pos-left">
+        <div class="pos-role">Customer Support Agent</div>
+        <div class="pos-meta">
+          <span class="pos-tag">Full-Time</span>
+          <span class="pos-tag">Lahore, Pakistan</span>
+          <span class="pos-tag">Night Shift</span>
+        </div>
+      </div>
+      <a href="mailto:juttu043@gmail.com?subject=Application: Customer Support Agent&body=Dear Hiring Team,%0D%0A%0D%0AI am applying for the Customer Support Agent position. Please find my CV attached.%0D%0A%0D%0ABest regards," class="pos-apply">Apply →</a>
+    </div>
+
+    <div class="position-item">
+      <div class="pos-left">
+        <div class="pos-role">Team Lead — Call Center</div>
+        <div class="pos-meta">
+          <span class="pos-tag">Full-Time</span>
+          <span class="pos-tag">Lahore, Pakistan</span>
+          <span class="pos-tag">Senior Role</span>
+        </div>
+      </div>
+      <a href="mailto:juttu043@gmail.com?subject=Application: Team Lead – Call Center&body=Dear Hiring Team,%0D%0A%0D%0AI am applying for the Team Lead position. Please find my CV attached.%0D%0A%0D%0ABest regards," class="pos-apply">Apply →</a>
+    </div>
+
+    <div class="position-item">
+      <div class="pos-left">
+        <div class="pos-role">Inbound Sales & Retention Agent</div>
+        <div class="pos-meta">
+          <span class="pos-tag">Full-Time</span>
+          <span class="pos-tag">Lahore, Pakistan</span>
+          <span class="pos-tag">US/Canada Market</span>
+        </div>
+      </div>
+      <a href="mailto:juttu043@gmail.com?subject=Application: Inbound Sales & Retention Agent&body=Dear Hiring Team,%0D%0A%0D%0AI am applying for the Inbound Sales & Retention Agent position. Please find my CV attached.%0D%0A%0D%0ABest regards," class="pos-apply">Apply →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- APPLY CTA -->
+<section id="apply">
+  <div class="apply-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Ready to <em>Join the Team?</em></h2>
+    <p class="apply-sub">
+      Send your CV directly to our hiring team. We review every application and get back to shortlisted candidates within 3–5 business days.
+    </p>
+    <span class="apply-email">📧 juttu043@gmail.com</span>
+    <br/>
+    <a href="mailto:juttu043@gmail.com?subject=Job Application – Iqbal & Sons Telecom&body=Dear Hiring Team,%0D%0A%0D%0APlease find my CV attached for your consideration.%0D%0APosition I'm applying for: [Write position here]%0D%0A%0D%0ABest regards," class="btn-primary">Apply Now — Send Your CV</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Iqbal <span>&</span> Sons <span style="color:var(--muted);font-size:0.8rem;font-family:'DM Sans',sans-serif;font-weight:300;margin-left:10px;">Telecommunications</span></div>
+  <p>© 2025 Iqbal & Sons. Lahore, Pakistan · Serving 🇨🇦 Canada & 🇺🇸 USA · Since 2018</p>
+</footer>
+
+</body>
+</html>
